@@ -1,0 +1,1414 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Spring on Kubernetes — A Learning Garden</title>
+<link rel="stylesheet" href="/styles.css" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%232C7A52'/%3E%3Cpath d='M16 8c-3 4-3 8 0 12 3-4 3-8 0-12z' fill='%23F7F5EE'/%3E%3C/svg%3E" />
+</head>
+<body>
+
+<!-- ========== TOP RAIL ========== -->
+<header class="rail">
+  <div class="rail-inner">
+    <div class="brand">
+      <span class="seed">
+        <svg viewBox="0 0 24 24" fill="none">
+          <path d="M12 22V12" stroke="#1F4A35" stroke-width="1.5" stroke-linecap="round"/>
+          <path d="M12 12C8 10 6 6 7 3c3 0 6 4 5 9z" fill="#2C7A52"/>
+          <path d="M12 12c4-1 7-4 7-7-3 0-7 2-7 7z" fill="#87A892"/>
+        </svg>
+      </span>
+      Learning&nbsp;Garden
+    </div>
+    <nav class="rail-nav">
+      <a href="#intro">Intro</a>
+      <a href="#cloud">Cloud&nbsp;Native</a>
+      <a href="#images">Images</a>
+      <a href="#k8s">Kubernetes</a>
+      <a href="#extras">Extras</a>
+    </nav>
+  </div>
+  <div class="progress-track"><div class="progress-bar" id="progressBar"></div></div>
+</header>
+
+<!-- ========== HERO ========== -->
+<section class="hero">
+  <div class="hero-grid">
+    <div>
+      <div class="eyebrow"><span class="dash"></span>A field guide for absolute beginners</div>
+      <h1>Spring <em>on</em><br/>Kubernetes <span class="ampersand">&amp;</span><br/>everything between.</h1>
+      <p class="lede">From a blank file to a Java web service running in a Kubernetes cluster — explained the way you'd explain it to a curious friend over coffee. No jargon walls, no skipped steps, no "you should already know this."</p>
+      <div class="meta-row">
+        <div>Reading time<strong>~ 45 min</strong></div>
+        <div>Skill level<strong>Beginner</strong></div>
+        <div>Code samples<strong>30+ snippets</strong></div>
+        <div>Diagrams<strong>Hand-drawn</strong></div>
+      </div>
+    </div>
+    <div class="hero-art">
+      <svg viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <radialGradient id="sunG" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#C9D86A" stop-opacity="0.55"/>
+            <stop offset="100%" stop-color="#C9D86A" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+        <!-- sun glow -->
+        <circle class="sun" cx="200" cy="200" r="180" fill="url(#sunG)"/>
+        <!-- kubernetes wheel (heptagon) -->
+        <g transform="translate(200 200)">
+          <g stroke="#1F4A35" stroke-width="1.2" fill="none">
+            <polygon points="0,-130 113,-65 113,65 0,130 -113,65 -113,-65" />
+            <polygon points="0,-95 82,-47 82,47 0,95 -82,47 -82,-47" />
+            <line x1="0" y1="-130" x2="0" y2="-95" />
+            <line x1="113" y1="-65" x2="82" y2="-47" />
+            <line x1="113" y1="65" x2="82" y2="47" />
+            <line x1="0" y1="130" x2="0" y2="95" />
+            <line x1="-113" y1="65" x2="-82" y2="47" />
+            <line x1="-113" y1="-65" x2="-82" y2="-47" />
+          </g>
+          <!-- center: spring leaf -->
+          <g>
+            <ellipse cx="0" cy="0" rx="42" ry="60" fill="#2C7A52"/>
+            <path d="M0 -50 C -22 -20 -22 20 0 50 C 22 20 22 -20 0 -50 Z" fill="#87A892" opacity="0.4"/>
+            <path d="M0 -50 V 50" stroke="#F7F5EE" stroke-width="1.2"/>
+            <path d="M0 -30 L 12 -20 M 0 -10 L 14 0 M 0 10 L 12 22 M 0 30 L 8 38" stroke="#F7F5EE" stroke-width="1" stroke-linecap="round"/>
+          </g>
+          <!-- floating containers around -->
+          <g fill="#0E3525" stroke="#C9D86A" stroke-width="1">
+            <rect x="-160" y="-12" width="22" height="22"/>
+            <rect x="138" y="-12" width="22" height="22"/>
+            <rect x="-12" y="-170" width="22" height="22"/>
+            <rect x="-12" y="148" width="22" height="22"/>
+          </g>
+          <!-- decorative dots -->
+          <g fill="#C68B3B">
+            <circle cx="0" cy="-130" r="3"/>
+            <circle cx="113" cy="-65" r="3"/>
+            <circle cx="113" cy="65" r="3"/>
+            <circle cx="0" cy="130" r="3"/>
+            <circle cx="-113" cy="65" r="3"/>
+            <circle cx="-113" cy="-65" r="3"/>
+          </g>
+        </g>
+        <!-- handwritten label -->
+        <text x="20" y="380" font-family="Fraunces, serif" font-style="italic" font-size="14" fill="#3A4A40">a small spring leaf, surrounded by seven steady winds.</text>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- ========== TABLE OF CONTENTS ========== -->
+<section class="toc">
+  <div class="toc-head">
+    <h2>The path through the garden</h2>
+    <span>5 chapters &middot; 25 lessons</span>
+  </div>
+  <div class="toc-list">
+    <a class="toc-item" href="#intro"><span class="toc-num">00</span><span class="toc-title">Introduction &amp; setup</span><span class="toc-dur">12&nbsp;min</span></a>
+    <a class="toc-item" href="#cloud"><span class="toc-num">01</span><span class="toc-title">Cloud-Native Spring</span><span class="toc-dur">15&nbsp;min</span></a>
+    <a class="toc-item" href="#images"><span class="toc-num">02</span><span class="toc-title">Spring Images &amp; Docker</span><span class="toc-dur">8&nbsp;min</span></a>
+    <a class="toc-item" href="#k8s"><span class="toc-num">03</span><span class="toc-title">Deploying to Kubernetes</span><span class="toc-dur">10&nbsp;min</span></a>
+    <a class="toc-item" href="#extras"><span class="toc-num">04</span><span class="toc-title">Tests, CI/CD &amp; Security</span><span class="toc-dur">6&nbsp;min</span></a>
+  </div>
+</section>
+
+<!-- ============================================================== -->
+<!-- ===========  CHAPTER 0  —  INTRODUCTION & SETUP  ============= -->
+<!-- ============================================================== -->
+<section class="section" id="intro">
+  <div class="section-head">
+    <div class="section-num">00</div>
+    <div>
+      <div class="section-kicker">Chapter 0 · The lay of the land</div>
+      <h2 class="section-title">First, let's get our <em>bearings</em>.</h2>
+    </div>
+  </div>
+
+  <!-- 0.1 -->
+  <div class="lesson">
+    <div class="lesson-tick">0·1</div>
+    <div>
+      <h3>Spring meets Kubernetes</h3>
+      <div class="duration">29 sec · the elevator pitch</div>
+      <p>Imagine you've baked a cake at home. <strong>Spring</strong> is the recipe and the oven — it helps you cook a Java application. <strong>Kubernetes</strong> is the bakery — it owns dozens of ovens, decides which one bakes which cake, replaces a broken oven mid-shift, and serves customers without anyone noticing.</p>
+      <p>This guide teaches you to bake the cake (Spring), pack it in a box (Docker container), and hand it to the bakery (Kubernetes) so it can serve millions of slices.</p>
+
+      <div class="diagram">
+        <svg viewBox="0 0 800 260">
+          <defs>
+            <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M0,0 L10,5 L0,10 z" fill="#1F4A35"/>
+            </marker>
+          </defs>
+          <!-- Spring -->
+          <g transform="translate(80 80)">
+            <rect width="180" height="120" rx="3" fill="#F7F5EE" stroke="#1F4A35" stroke-width="1.2"/>
+            <text x="90" y="34" text-anchor="middle" font-family="Fraunces" font-style="italic" font-size="22" fill="#0E3525">Spring</text>
+            <text x="90" y="58" text-anchor="middle" font-family="JetBrains Mono" font-size="11" fill="#6B7A70">// the kitchen</text>
+            <g transform="translate(70 72)">
+              <ellipse cx="20" cy="20" rx="12" ry="20" fill="#2C7A52"/>
+              <path d="M20 0 V40" stroke="#F7F5EE" stroke-width="0.8"/>
+            </g>
+          </g>
+          <!-- Docker -->
+          <g transform="translate(310 80)">
+            <rect width="180" height="120" rx="3" fill="#EFEBDD" stroke="#1F4A35" stroke-width="1.2"/>
+            <text x="90" y="34" text-anchor="middle" font-family="Fraunces" font-style="italic" font-size="22" fill="#0E3525">Docker</text>
+            <text x="90" y="58" text-anchor="middle" font-family="JetBrains Mono" font-size="11" fill="#6B7A70">// the box</text>
+            <g transform="translate(50 70)">
+              <rect x="0"  y="0"  width="22" height="22" fill="none" stroke="#0E3525"/>
+              <rect x="28" y="0"  width="22" height="22" fill="none" stroke="#0E3525"/>
+              <rect x="56" y="0"  width="22" height="22" fill="none" stroke="#0E3525"/>
+              <rect x="14" y="-22" width="22" height="22" fill="none" stroke="#0E3525"/>
+              <rect x="42" y="-22" width="22" height="22" fill="none" stroke="#0E3525"/>
+            </g>
+          </g>
+          <!-- Kubernetes -->
+          <g transform="translate(540 80)">
+            <rect width="180" height="120" rx="3" fill="#1F4A35" stroke="#1F4A35" stroke-width="1.2"/>
+            <text x="90" y="34" text-anchor="middle" font-family="Fraunces" font-style="italic" font-size="22" fill="#F7F5EE">Kubernetes</text>
+            <text x="90" y="58" text-anchor="middle" font-family="JetBrains Mono" font-size="11" fill="#B8D9C2">// the bakery</text>
+            <g transform="translate(70 72)" stroke="#C9D86A" fill="none" stroke-width="1.2">
+              <polygon points="20,0 38,12 38,30 20,42 2,30 2,12"/>
+              <circle cx="20" cy="21" r="6" fill="#C9D86A"/>
+            </g>
+          </g>
+          <line x1="262" y1="140" x2="306" y2="140" stroke="#1F4A35" stroke-width="1.2" marker-end="url(#arr)"/>
+          <line x1="492" y1="140" x2="536" y2="140" stroke="#1F4A35" stroke-width="1.2" marker-end="url(#arr)"/>
+          <text x="284" y="130" text-anchor="middle" font-family="JetBrains Mono" font-size="10" fill="#6B7A70">build</text>
+          <text x="514" y="130" text-anchor="middle" font-family="JetBrains Mono" font-size="10" fill="#6B7A70">deploy</text>
+        </svg>
+        <div class="caption">From recipe → packaged box → industrial bakery.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 0.2 -->
+  <div class="lesson">
+    <div class="lesson-tick">0·2</div>
+    <div>
+      <h3>What you actually need to know</h3>
+      <div class="duration">2 min 36 sec · prerequisites</div>
+      <p>Don't worry — you don't need a CS degree. You only need to be comfortable with:</p>
+      <div class="kgrid">
+        <div class="kcard"><div class="num">A</div><h4>Basic Java</h4><p>Classes, methods, the keyword <code>public</code>. If you've written <code>Hello World</code>, you're ready.</p></div>
+        <div class="kcard"><div class="num">B</div><h4>The terminal</h4><p>You can run a command, read its output, and not panic when it's red.</p></div>
+        <div class="kcard"><div class="num">C</div><h4>What HTTP is</h4><p>Browsers ask servers for things. Servers reply. That's the whole idea.</p></div>
+        <div class="kcard"><div class="num">D</div><h4>Curiosity</h4><p>Honestly, the most important one. Everything else, we'll teach you here.</p></div>
+      </div>
+      <div class="callout">
+        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M12 8v5M12 16.5h.01"/></svg>
+        <div><strong>If a word feels new</strong>, pause and read its analogy block. Every concept here is anchored in something you already understand.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 0.3 -->
+  <div class="lesson">
+    <div class="lesson-tick">0·3</div>
+    <div>
+      <h3>Environmental tools</h3>
+      <div class="duration">2 min · the toolbox</div>
+      <p>These are the seven things sitting on the workbench. You'll meet them all by the end of this guide.</p>
+
+      <div class="diagram">
+        <svg viewBox="0 0 800 220">
+          <g font-family="Bricolage Grotesque" font-size="13" fill="#0E3525">
+            <!-- JDK -->
+            <g transform="translate(40 60)">
+              <rect width="90" height="100" fill="#F7F5EE" stroke="#1F4A35"/>
+              <text x="45" y="22" text-anchor="middle" font-family="Fraunces" font-style="italic" font-size="16">JDK</text>
+              <text x="45" y="56" text-anchor="middle" font-family="JetBrains Mono" font-size="10" fill="#6B7A70">java 17+</text>
+              <text x="45" y="80" text-anchor="middle" font-size="10" fill="#3A4A40">runs Java</text>
+            </g>
+            <!-- Maven -->
+            <g transform="translate(150 60)">
+              <rect width="90" height="100" fill="#EFEBDD" stroke="#1F4A35"/>
+              <text x="45" y="22" text-anchor="middle" font-family="Fraunces" font-style="italic" font-size="16">Maven</text>
+              <text x="45" y="56" text-anchor="middle" font-family="JetBrains Mono" font-size="10" fill="#6B7A70">./mvnw</text>
+              <text x="45" y="80" text-anchor="middle" font-size="10" fill="#3A4A40">builds Java</text>
+            </g>
+            <!-- Spring CLI -->
+            <g transform="translate(260 60)">
+              <rect width="90" height="100" fill="#F7F5EE" stroke="#1F4A35"/>
+              <text x="45" y="22" text-anchor="middle" font-family="Fraunces" font-style="italic" font-size="16">Spring</text>
+              <text x="45" y="56" text-anchor="middle" font-family="JetBrains Mono" font-size="10" fill="#6B7A70">spring init</text>
+              <text x="45" y="80" text-anchor="middle" font-size="10" fill="#3A4A40">scaffolds</text>
+            </g>
+            <!-- Docker -->
+            <g transform="translate(370 60)">
+              <rect width="90" height="100" fill="#EFEBDD" stroke="#1F4A35"/>
+              <text x="45" y="22" text-anchor="middle" font-family="Fraunces" font-style="italic" font-size="16">Docker</text>
+              <text x="45" y="56" text-anchor="middle" font-family="JetBrains Mono" font-size="10" fill="#6B7A70">docker</text>
+              <text x="45" y="80" text-anchor="middle" font-size="10" fill="#3A4A40">packages</text>
+            </g>
+            <!-- kubectl -->
+            <g transform="translate(480 60)">
+              <rect width="90" height="100" fill="#F7F5EE" stroke="#1F4A35"/>
+              <text x="45" y="22" text-anchor="middle" font-family="Fraunces" font-style="italic" font-size="16">kubectl</text>
+              <text x="45" y="56" text-anchor="middle" font-family="JetBrains Mono" font-size="10" fill="#6B7A70">kubectl</text>
+              <text x="45" y="80" text-anchor="middle" font-size="10" fill="#3A4A40">talks to k8s</text>
+            </g>
+            <!-- Helm -->
+            <g transform="translate(590 60)">
+              <rect width="90" height="100" fill="#EFEBDD" stroke="#1F4A35"/>
+              <text x="45" y="22" text-anchor="middle" font-family="Fraunces" font-style="italic" font-size="16">Helm</text>
+              <text x="45" y="56" text-anchor="middle" font-family="JetBrains Mono" font-size="10" fill="#6B7A70">helm</text>
+              <text x="45" y="80" text-anchor="middle" font-size="10" fill="#3A4A40">k8s recipes</text>
+            </g>
+            <!-- Git -->
+            <g transform="translate(700 60)">
+              <rect width="60" height="100" fill="#F7F5EE" stroke="#1F4A35"/>
+              <text x="30" y="22" text-anchor="middle" font-family="Fraunces" font-style="italic" font-size="16">Git</text>
+              <text x="30" y="56" text-anchor="middle" font-family="JetBrains Mono" font-size="10" fill="#6B7A70">git</text>
+              <text x="30" y="80" text-anchor="middle" font-size="10" fill="#3A4A40">history</text>
+            </g>
+          </g>
+        </svg>
+        <div class="caption">The seven tools, left-to-right in the order you'll use them.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 0.4 -->
+  <div class="lesson">
+    <div class="lesson-tick">0·4</div>
+    <div>
+      <h3>The five-minute setup</h3>
+      <div class="duration">5 min 13 sec · GitHub Codespaces or local</div>
+      <p>You have two choices. The original course uses GitHub <em>Codespaces</em> (a browser IDE that boots a pre-configured Linux machine for you). You can also do everything locally — same commands, same results.</p>
+
+      <div class="callout">
+        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 12l4 4 10-10"/></svg>
+        <div><strong>Easiest path:</strong> install <em>SDKMAN</em> (a version manager for Java tools) — then a single line gets you Java + Maven.</div>
+      </div>
+
+      <div class="code-wrap">
+        <div class="code-head"><span>terminal · macOS or Linux</span><span class="dots"><span></span><span></span><span></span></span></div>
+<pre><span class="tok-c"># 1. SDKMAN — the easiest Java installer on earth</span>
+curl -s <span class="tok-s">"https://get.sdkman.io"</span> | bash
+source ~/.sdkman/bin/sdkman-init.sh
+
+<span class="tok-c"># 2. Java 17 + Maven</span>
+sdk install java 17.0.10-tem
+sdk install maven
+
+<span class="tok-c"># 3. Docker Desktop  (download installer from docker.com)</span>
+<span class="tok-c"># 4. kubectl + Helm  (Kubernetes tools)</span>
+brew install kubectl helm    <span class="tok-c"># macOS</span>
+
+<span class="tok-c"># 5. A tiny local k8s cluster</span>
+brew install minikube
+minikube start
+</pre>
+      </div>
+    </div>
+  </div>
+
+  <!-- 0.5 -->
+  <div class="lesson">
+    <div class="lesson-tick">0·5</div>
+    <div>
+      <h3>The developer's daily loop</h3>
+      <div class="duration">2 min 55 sec · how a workday actually flows</div>
+      <p>Software isn't written in one shot. It's a <strong>loop</strong>: change, run, observe, fix, repeat. Knowing the loop matters more than knowing any particular tool.</p>
+
+      <div class="flow">
+        <div class="flow-step"><span class="num">01</span><h5>Edit</h5><p>Change a line of code in your editor.</p></div>
+        <div class="flow-step"><span class="num">02</span><h5>Run</h5><p><code>./mvnw spring-boot:run</code></p></div>
+        <div class="flow-step"><span class="num">03</span><h5>Observe</h5><p>Open <code>http://localhost:8080</code></p></div>
+        <div class="flow-step"><span class="num">04</span><h5>Fix</h5><p>Read the error, change the line.</p></div>
+        <div class="flow-step"><span class="num">05</span><h5>Commit</h5><p><code>git commit -m "..."</code></p></div>
+      </div>
+
+      <div class="analogy">Like watering a plant — every day a small action, every week a visible change, every month an unrecognizable garden.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================== -->
+<!-- ===========  CHAPTER 1  —  CLOUD NATIVE SPRING  ============== -->
+<!-- ============================================================== -->
+<section class="section" id="cloud">
+  <div class="section-head">
+    <div class="section-num">01</div>
+    <div>
+      <div class="section-kicker">Chapter 1 · Building the application</div>
+      <h2 class="section-title">A small Spring app, <em>born for the cloud</em>.</h2>
+    </div>
+  </div>
+
+  <!-- 1.1 -->
+  <div class="lesson">
+    <div class="lesson-tick">1·1</div>
+    <div>
+      <h3>What "cloud-native" really means</h3>
+      <div class="duration">6 min 15 sec · the mindset</div>
+      <p>"Cloud-native" sounds fancy. It's actually just a list of habits an app should have, so that running ten copies of it across data centers doesn't end in tears.</p>
+
+      <div class="diagram">
+        <svg viewBox="0 0 800 280">
+          <!-- old way -->
+          <g transform="translate(40 40)">
+            <text font-family="Fraunces" font-style="italic" font-size="20" fill="#9C4A2F">Traditional</text>
+            <rect x="0" y="14" width="320" height="200" fill="#EFEBDD" stroke="#9C4A2F" stroke-dasharray="3 3"/>
+            <g font-family="Bricolage Grotesque" font-size="13" fill="#3A4A40">
+              <text x="20" y="50">📦  one giant program</text>
+              <text x="20" y="78">🐢  slow to start (minutes)</text>
+              <text x="20" y="106">📝  state lives on disk</text>
+              <text x="20" y="134">🔌  hard-coded server names</text>
+              <text x="20" y="162">😵  one bug → whole site down</text>
+              <text x="20" y="190">🔧  log-in to fix</text>
+            </g>
+          </g>
+          <!-- new way -->
+          <g transform="translate(440 40)">
+            <text font-family="Fraunces" font-style="italic" font-size="20" fill="#2C7A52">Cloud-native</text>
+            <rect x="0" y="14" width="320" height="200" fill="#F7F5EE" stroke="#2C7A52"/>
+            <g font-family="Bricolage Grotesque" font-size="13" fill="#0E3525">
+              <text x="20" y="50">🧩  many small services</text>
+              <text x="20" y="78">⚡  start in seconds</text>
+              <text x="20" y="106">🪶  state lives elsewhere</text>
+              <text x="20" y="134">🔍  discovers neighbours</text>
+              <text x="20" y="162">🛡  failures are isolated</text>
+              <text x="20" y="190">🤖  fixes itself (mostly)</text>
+            </g>
+          </g>
+          <text x="400" y="148" text-anchor="middle" font-family="Fraunces" font-style="italic" font-size="40" fill="#C68B3B">→</text>
+        </svg>
+        <div class="caption">Same problem solved with smaller, more honest pieces.</div>
+      </div>
+
+      <p>The classic name for this is the <strong>12-Factor App</strong> — twelve simple rules. The big four:</p>
+      <ul>
+        <li><strong>Config in the environment</strong> — not baked into the code.</li>
+        <li><strong>Stateless processes</strong> — any copy can serve any request.</li>
+        <li><strong>Logs to stdout</strong> — let someone else collect them.</li>
+        <li><strong>Disposable</strong> — start fast, shut down gracefully.</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 1.2 -->
+  <div class="lesson">
+    <div class="lesson-tick">1·2</div>
+    <div>
+      <h3>Creating the application</h3>
+      <div class="duration">3 min 22 sec · spring init</div>
+      <p>The fastest way to start a Spring app is the <strong>Spring Initializr</strong>. It's a website (and a CLI) that hands you a ready-to-run skeleton. We'll build a tiny "books" service.</p>
+
+      <div class="code-wrap">
+        <div class="code-head"><span>terminal</span><span class="dots"><span></span><span></span><span></span></span></div>
+<pre><span class="tok-c"># Generate the project from the command line</span>
+spring init <span class="tok-k">--dependencies</span>=web,data-jpa,h2,actuator \
+            <span class="tok-k">--name</span>=books \
+            <span class="tok-k">--package-name</span>=com.garden.books \
+            books
+
+<span class="tok-c"># or visit  https://start.spring.io  in a browser</span>
+cd books
+./mvnw spring-boot:run
+</pre>
+      </div>
+
+      <p>You now have a real Java web server. Open <code>http://localhost:8080</code> — you'll see a 404 page, which is Spring's way of saying <em>"I'm running, you just haven't given me a route yet."</em></p>
+
+      <div class="diagram">
+        <svg viewBox="0 0 800 240">
+          <g font-family="Fraunces" font-style="italic" font-size="14" fill="#0E3525">
+            <text x="20" y="30">your project, after spring init :</text>
+          </g>
+          <g font-family="JetBrains Mono" font-size="12" fill="#3A4A40">
+            <text x="40" y="60">books/</text>
+            <text x="60" y="80">├── pom.xml                   <tspan fill="#6B7A70">— recipe of dependencies</tspan></text>
+            <text x="60" y="100">├── mvnw, mvnw.cmd            <tspan fill="#6B7A70">— builder script</tspan></text>
+            <text x="60" y="120">└── src/main/</text>
+            <text x="80" y="140">    ├── java/com/garden/books/</text>
+            <text x="100" y="160">    │   └── BooksApplication.java   <tspan fill="#6B7A70">— the entry point</tspan></text>
+            <text x="80" y="180">    └── resources/</text>
+            <text x="100" y="200">        ├── application.properties  <tspan fill="#6B7A70">— config</tspan></text>
+            <text x="100" y="220">        └── static/, templates/     <tspan fill="#6B7A70">— web assets</tspan></text>
+          </g>
+        </svg>
+        <div class="caption">Every Spring project on Earth begins with this same skeleton.</div>
+      </div>
+
+      <div class="code-wrap">
+        <div class="code-head"><span>BooksApplication.java</span><span class="dots"><span></span><span></span><span></span></span></div>
+<pre><span class="tok-k">package</span> com.garden.books;
+
+<span class="tok-k">import</span> org.springframework.boot.SpringApplication;
+<span class="tok-k">import</span> org.springframework.boot.autoconfigure.SpringBootApplication;
+
+<span class="tok-anno">@SpringBootApplication</span>
+<span class="tok-k">public class</span> <span class="tok-t">BooksApplication</span> {
+    <span class="tok-k">public static void</span> <span class="tok-fn">main</span>(<span class="tok-t">String</span>[] args) {
+        SpringApplication.<span class="tok-fn">run</span>(<span class="tok-t">BooksApplication</span>.<span class="tok-k">class</span>, args);
+    }
+}
+</pre>
+      </div>
+      <p>That's it. Eight lines, and you have a fully functioning web server. The annotation <code>@SpringBootApplication</code> is Spring's way of saying <em>"figure out the rest, please."</em></p>
+    </div>
+  </div>
+
+  <!-- 1.3 -->
+  <div class="lesson">
+    <div class="lesson-tick">1·3</div>
+    <div>
+      <h3>Preparing data access</h3>
+      <div class="duration">6 min 45 sec · entities &amp; the database</div>
+      <p>An app without data is a brochure. Let's give the books service a place to remember things. We'll use <strong>JPA</strong> — a polite layer on top of SQL — and <strong>H2</strong>, an in-memory database that lives only while the app is running. Perfect for learning.</p>
+
+      <div class="analogy">JPA is a polite translator. You speak Java; the database speaks SQL. JPA stands between them carrying messages back and forth.</div>
+
+      <div class="code-wrap">
+        <div class="code-head"><span>Book.java · the entity</span><span class="dots"><span></span><span></span><span></span></span></div>
+<pre><span class="tok-k">package</span> com.garden.books;
+
+<span class="tok-k">import</span> jakarta.persistence.*;
+
+<span class="tok-anno">@Entity</span>
+<span class="tok-k">public class</span> <span class="tok-t">Book</span> {
+
+    <span class="tok-anno">@Id</span> <span class="tok-anno">@GeneratedValue</span>
+    <span class="tok-k">private</span> <span class="tok-t">Long</span>   id;
+    <span class="tok-k">private</span> <span class="tok-t">String</span> title;
+    <span class="tok-k">private</span> <span class="tok-t">String</span> author;
+    <span class="tok-k">private</span> <span class="tok-t">Integer</span> year;
+
+    <span class="tok-c">// boring getters &amp; setters omitted — your IDE writes them.</span>
+}
+</pre>
+      </div>
+      <p>That class <em>is</em> a database table. The annotation <code>@Entity</code> tells JPA: <em>"hey, please make a table whose columns mirror these fields."</em> Spring will auto-create it when the app boots.</p>
+    </div>
+  </div>
+
+  <!-- 1.4 -->
+  <div class="lesson">
+    <div class="lesson-tick">1·4</div>
+    <div>
+      <h3>Building data access</h3>
+      <div class="duration">4 min 2 sec · repositories</div>
+      <p>Now the magical part. To save, find, update, and delete books, you do <em>not</em> write SQL. You write a one-line <strong>interface</strong> and Spring writes the rest at runtime.</p>
+
+      <div class="code-wrap">
+        <div class="code-head"><span>BookRepository.java</span><span class="dots"><span></span><span></span><span></span></span></div>
+<pre><span class="tok-k">package</span> com.garden.books;
+
+<span class="tok-k">import</span> org.springframework.data.jpa.repository.JpaRepository;
+
+<span class="tok-k">public interface</span> <span class="tok-t">BookRepository</span> <span class="tok-k">extends</span> <span class="tok-t">JpaRepository</span>&lt;<span class="tok-t">Book</span>, <span class="tok-t">Long</span>&gt; {
+    <span class="tok-t">java.util.List</span>&lt;<span class="tok-t">Book</span>&gt; <span class="tok-fn">findByAuthor</span>(<span class="tok-t">String</span> author);
+}
+</pre>
+      </div>
+
+      <p>That single interface gives you, for free:</p>
+
+      <div class="kgrid">
+        <div class="kcard"><div class="num">A</div><h4>save(book)</h4><p>Inserts or updates a row.</p></div>
+        <div class="kcard"><div class="num">B</div><h4>findAll()</h4><p>Returns every book.</p></div>
+        <div class="kcard"><div class="num">C</div><h4>findById(7L)</h4><p>Looks up a single row.</p></div>
+        <div class="kcard"><div class="num">D</div><h4>findByAuthor(...)</h4><p>Spring infers the SQL from the method name.</p></div>
+      </div>
+      <p>That last one is the famous trick: Spring <strong>reads the method name</strong> and writes the matching SQL. Magic, but the kind you can rely on.</p>
+    </div>
+  </div>
+
+  <!-- 1.5 -->
+  <div class="lesson">
+    <div class="lesson-tick">1·5</div>
+    <div>
+      <h3>Exposing it as a web service</h3>
+      <div class="duration">4 min 43 sec · the REST controller</div>
+      <p>A repository is private — only your code can call it. To make the books visible on the public internet, you wrap it in a <strong>controller</strong>: a class that maps HTTP routes to methods.</p>
+
+      <div class="diagram">
+        <svg viewBox="0 0 800 220">
+          <defs>
+            <marker id="arr2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1F4A35"/></marker>
+          </defs>
+          <g font-family="JetBrains Mono" font-size="11" fill="#0E3525">
+            <!-- browser -->
+            <g transform="translate(40 80)">
+              <rect width="120" height="60" rx="3" fill="#F7F5EE" stroke="#1F4A35"/>
+              <text x="60" y="28" text-anchor="middle" font-family="Fraunces" font-style="italic" font-size="14">Browser</text>
+              <text x="60" y="46" text-anchor="middle" font-size="10" fill="#6B7A70">curl / Postman</text>
+            </g>
+            <!-- controller -->
+            <g transform="translate(220 80)">
+              <rect width="160" height="60" rx="3" fill="#EFEBDD" stroke="#1F4A35"/>
+              <text x="80" y="28" text-anchor="middle" font-family="Fraunces" font-style="italic" font-size="14">@RestController</text>
+              <text x="80" y="46" text-anchor="middle" font-size="10" fill="#6B7A70">/api/books</text>
+            </g>
+            <!-- repo -->
+            <g transform="translate(440 80)">
+              <rect width="160" height="60" rx="3" fill="#F7F5EE" stroke="#1F4A35"/>
+              <text x="80" y="28" text-anchor="middle" font-family="Fraunces" font-style="italic" font-size="14">Repository</text>
+              <text x="80" y="46" text-anchor="middle" font-size="10" fill="#6B7A70">JpaRepository</text>
+            </g>
+            <!-- db -->
+            <g transform="translate(660 70)">
+              <ellipse cx="50" cy="10" rx="50" ry="10" fill="#1F4A35"/>
+              <rect x="0" y="10" width="100" height="60" fill="#1F4A35"/>
+              <ellipse cx="50" cy="70" rx="50" ry="10" fill="#0E3525"/>
+              <text x="50" y="46" text-anchor="middle" font-family="Fraunces" font-style="italic" font-size="14" fill="#F7F5EE">H2</text>
+            </g>
+            <!-- arrows -->
+            <line x1="160" y1="110" x2="218" y2="110" stroke="#1F4A35" marker-end="url(#arr2)"/>
+            <line x1="380" y1="110" x2="438" y2="110" stroke="#1F4A35" marker-end="url(#arr2)"/>
+            <line x1="600" y1="110" x2="660" y2="110" stroke="#1F4A35" marker-end="url(#arr2)"/>
+            <text x="190" y="100" text-anchor="middle" font-size="10" fill="#6B7A70">HTTP</text>
+            <text x="410" y="100" text-anchor="middle" font-size="10" fill="#6B7A70">Java call</text>
+            <text x="630" y="100" text-anchor="middle" font-size="10" fill="#6B7A70">SQL</text>
+          </g>
+        </svg>
+        <div class="caption">A request travels four layers and back, all in a few milliseconds.</div>
+      </div>
+
+      <div class="code-wrap">
+        <div class="code-head"><span>BookController.java</span><span class="dots"><span></span><span></span><span></span></span></div>
+<pre><span class="tok-k">package</span> com.garden.books;
+
+<span class="tok-k">import</span> org.springframework.web.bind.annotation.*;
+<span class="tok-k">import</span> java.util.List;
+
+<span class="tok-anno">@RestController</span>
+<span class="tok-anno">@RequestMapping</span>(<span class="tok-s">"/api/books"</span>)
+<span class="tok-k">public class</span> <span class="tok-t">BookController</span> {
+
+    <span class="tok-k">private final</span> <span class="tok-t">BookRepository</span> repo;
+
+    <span class="tok-k">public</span> <span class="tok-fn">BookController</span>(<span class="tok-t">BookRepository</span> repo) { <span class="tok-k">this</span>.repo = repo; }
+
+    <span class="tok-anno">@GetMapping</span>
+    <span class="tok-k">public</span> <span class="tok-t">List</span>&lt;<span class="tok-t">Book</span>&gt; <span class="tok-fn">all</span>()                 { <span class="tok-k">return</span> repo.<span class="tok-fn">findAll</span>(); }
+
+    <span class="tok-anno">@PostMapping</span>
+    <span class="tok-k">public</span> <span class="tok-t">Book</span>       <span class="tok-fn">add</span>(<span class="tok-anno">@RequestBody</span> <span class="tok-t">Book</span> b) { <span class="tok-k">return</span> repo.<span class="tok-fn">save</span>(b); }
+
+    <span class="tok-anno">@GetMapping</span>(<span class="tok-s">"/by/{author}"</span>)
+    <span class="tok-k">public</span> <span class="tok-t">List</span>&lt;<span class="tok-t">Book</span>&gt; <span class="tok-fn">byAuthor</span>(<span class="tok-anno">@PathVariable</span> <span class="tok-t">String</span> author) {
+        <span class="tok-k">return</span> repo.<span class="tok-fn">findByAuthor</span>(author);
+    }
+}
+</pre>
+      </div>
+
+      <div class="code-wrap">
+        <div class="code-head"><span>terminal · try it</span><span class="dots"><span></span><span></span><span></span></span></div>
+<pre>curl -X POST http://localhost:8080/api/books \
+     -H <span class="tok-s">"Content-Type: application/json"</span> \
+     -d <span class="tok-s">'{"title":"Dune","author":"Herbert","year":1965}'</span>
+
+curl http://localhost:8080/api/books
+<span class="tok-c"># [{"id":1,"title":"Dune","author":"Herbert","year":1965}]</span>
+</pre>
+      </div>
+    </div>
+  </div>
+
+  <!-- 1.6 -->
+  <div class="lesson">
+    <div class="lesson-tick">1·6</div>
+    <div>
+      <h3>Logging with Spring</h3>
+      <div class="duration">5 min 7 sec · the diary your app keeps</div>
+      <p>Logs are the breadcrumbs your application drops as it works. When something breaks at 3 a.m., logs are how you find what happened without having to be there.</p>
+
+      <div class="code-wrap">
+        <div class="code-head"><span>BookController.java · with logs</span><span class="dots"><span></span><span></span><span></span></span></div>
+<pre><span class="tok-k">import</span> org.slf4j.Logger;
+<span class="tok-k">import</span> org.slf4j.LoggerFactory;
+
+<span class="tok-k">public class</span> <span class="tok-t">BookController</span> {
+    <span class="tok-k">private static final</span> <span class="tok-t">Logger</span> log = LoggerFactory.<span class="tok-fn">getLogger</span>(<span class="tok-t">BookController</span>.<span class="tok-k">class</span>);
+
+    <span class="tok-anno">@PostMapping</span>
+    <span class="tok-k">public</span> <span class="tok-t">Book</span> <span class="tok-fn">add</span>(<span class="tok-anno">@RequestBody</span> <span class="tok-t">Book</span> b) {
+        log.<span class="tok-fn">info</span>(<span class="tok-s">"adding book title={} author={}"</span>, b.<span class="tok-fn">getTitle</span>(), b.<span class="tok-fn">getAuthor</span>());
+        <span class="tok-k">return</span> repo.<span class="tok-fn">save</span>(b);
+    }
+}
+</pre>
+      </div>
+
+      <div class="callout">
+        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
+        <div><strong>Cloud-native rule:</strong> log to <em>stdout</em>, not to a file. Kubernetes will collect those lines and ship them somewhere central.</div>
+      </div>
+
+      <p>The five log levels — <code>TRACE &lt; DEBUG &lt; INFO &lt; WARN &lt; ERROR</code> — let you turn the volume up or down without recompiling.</p>
+    </div>
+  </div>
+
+  <!-- 1.7 -->
+  <div class="lesson">
+    <div class="lesson-tick">1·7</div>
+    <div>
+      <h3>Metrics with Spring</h3>
+      <div class="duration">6 min 20 sec · the app's vital signs</div>
+      <p>If logs are a diary, <strong>metrics</strong> are a heart-rate monitor — counters and gauges that summarize what the app is doing right now. Spring exposes them through a built-in module called <strong>Actuator</strong>.</p>
+
+      <div class="code-wrap">
+        <div class="code-head"><span>application.properties</span><span class="dots"><span></span><span></span><span></span></span></div>
+<pre><span class="tok-c"># expose health, info, metrics &amp; prometheus over HTTP</span>
+management.endpoints.web.exposure.include=health,info,metrics,prometheus
+management.endpoint.health.show-details=always
+</pre>
+      </div>
+
+      <div class="code-wrap">
+        <div class="code-head"><span>terminal · poke the actuator</span><span class="dots"><span></span><span></span><span></span></span></div>
+<pre>curl http://localhost:8080/actuator/health
+<span class="tok-c"># {"status":"UP","components":{"db":{"status":"UP"},"diskSpace":{...}}}</span>
+
+curl http://localhost:8080/actuator/metrics/jvm.memory.used
+curl http://localhost:8080/actuator/prometheus      <span class="tok-c"># scrape format</span>
+</pre>
+      </div>
+
+      <div class="diagram">
+        <svg viewBox="0 0 800 200">
+          <g font-family="JetBrains Mono" font-size="11" fill="#0E3525">
+            <g transform="translate(50 60)">
+              <rect width="170" height="80" rx="3" fill="#F7F5EE" stroke="#1F4A35"/>
+              <text x="85" y="32" text-anchor="middle" font-family="Fraunces" font-style="italic" font-size="14">Spring App</text>
+              <text x="85" y="52" text-anchor="middle" font-size="10" fill="#6B7A70">/actuator/prometheus</text>
+            </g>
+            <g transform="translate(310 60)">
+              <rect width="170" height="80" rx="3" fill="#EFEBDD" stroke="#1F4A35"/>
+              <text x="85" y="32" text-anchor="middle" font-family="Fraunces" font-style="italic" font-size="14">Prometheus</text>
+              <text x="85" y="52" text-anchor="middle" font-size="10" fill="#6B7A70">scrapes &amp; stores</text>
+            </g>
+            <g transform="translate(570 60)">
+              <rect width="180" height="80" rx="3" fill="#1F4A35"/>
+              <text x="90" y="32" text-anchor="middle" font-family="Fraunces" font-style="italic" font-size="14" fill="#F7F5EE">Grafana</text>
+              <text x="90" y="52" text-anchor="middle" font-size="10" fill="#B8D9C2">draws the graphs</text>
+            </g>
+            <line x1="220" y1="100" x2="308" y2="100" stroke="#1F4A35" marker-end="url(#arr2)"/>
+            <line x1="480" y1="100" x2="568" y2="100" stroke="#1F4A35" marker-end="url(#arr2)"/>
+          </g>
+        </svg>
+        <div class="caption">App emits → Prometheus collects → Grafana visualizes.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================== -->
+<!-- ===========  CHAPTER 2  —  SPRING IMAGES (DOCKER)  =========== -->
+<!-- ============================================================== -->
+<section class="section" id="images">
+  <div class="section-head">
+    <div class="section-num">02</div>
+    <div>
+      <div class="section-kicker">Chapter 2 · Packaging</div>
+      <h2 class="section-title">Pack the app into a <em>portable box</em>.</h2>
+    </div>
+  </div>
+
+  <!-- 2.1 -->
+  <div class="lesson">
+    <div class="lesson-tick">2·1</div>
+    <div>
+      <h3>What a container actually is</h3>
+      <div class="duration">3 min 47 sec · the shipping metaphor</div>
+      <p>Before shipping containers existed, dockworkers loaded ships piece by piece — barrels, sacks, crates — and every port did it differently. Then someone invented a standard steel box. Suddenly any crane in any harbour could pick up any cargo. Trade exploded.</p>
+      <p>A <strong>software container</strong> is exactly that — a standard box that holds your app + everything it needs (the right Java version, the right libraries, the right config). Any machine that runs Docker can run it, identically, anywhere on the planet.</p>
+
+      <div class="diagram">
+        <svg viewBox="0 0 800 280">
+          <!-- ship -->
+          <path d="M60 230 L740 230 L700 260 L100 260 Z" fill="#0E3525"/>
+          <rect x="60" y="170" width="680" height="60" fill="#1F4A35"/>
+          <!-- containers -->
+          <g class="drift">
+            <g font-family="JetBrains Mono" font-size="9" fill="#F7F5EE">
+              <rect x="80"  y="130" width="60" height="40" fill="#2C7A52" stroke="#C9D86A"/>
+              <text x="110" y="156" text-anchor="middle">books</text>
+              <rect x="150" y="130" width="60" height="40" fill="#87A892" stroke="#C9D86A"/>
+              <text x="180" y="156" text-anchor="middle">orders</text>
+              <rect x="220" y="130" width="60" height="40" fill="#C68B3B" stroke="#C9D86A"/>
+              <text x="250" y="156" text-anchor="middle">auth</text>
+              <rect x="290" y="130" width="60" height="40" fill="#9C4A2F" stroke="#C9D86A"/>
+              <text x="320" y="156" text-anchor="middle">mail</text>
+              <rect x="360" y="130" width="60" height="40" fill="#2C7A52" stroke="#C9D86A"/>
+              <text x="390" y="156" text-anchor="middle">cart</text>
+              <rect x="430" y="130" width="60" height="40" fill="#87A892" stroke="#C9D86A"/>
+              <text x="460" y="156" text-anchor="middle">search</text>
+              <rect x="500" y="130" width="60" height="40" fill="#C68B3B" stroke="#C9D86A"/>
+              <text x="530" y="156" text-anchor="middle">stats</text>
+              <rect x="115" y="90" width="60" height="40" fill="#9C4A2F" stroke="#C9D86A"/>
+              <text x="145" y="116" text-anchor="middle">api</text>
+              <rect x="185" y="90" width="60" height="40" fill="#2C7A52" stroke="#C9D86A"/>
+              <text x="215" y="116" text-anchor="middle">books-v2</text>
+              <rect x="255" y="90" width="60" height="40" fill="#87A892" stroke="#C9D86A"/>
+              <text x="285" y="116" text-anchor="middle">jobs</text>
+              <rect x="395" y="90" width="60" height="40" fill="#C68B3B" stroke="#C9D86A"/>
+              <text x="425" y="116" text-anchor="middle">cdn</text>
+            </g>
+          </g>
+          <!-- water -->
+          <path d="M0 260 Q 50 250 100 260 T 200 260 T 300 260 T 400 260 T 500 260 T 600 260 T 700 260 T 800 260 V 280 H 0 Z" fill="#87A892" opacity="0.4"/>
+          <text x="400" y="50" text-anchor="middle" font-family="Fraunces" font-style="italic" font-size="22" fill="#0E3525">one ship, many standard boxes.</text>
+        </svg>
+        <div class="caption">Each box is a self-contained, portable unit of software.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2.2 -->
+  <div class="lesson">
+    <div class="lesson-tick">2·2</div>
+    <div>
+      <h3>The Spring Boot Docker plugin</h3>
+      <div class="duration">2 min 18 sec · zero-Dockerfile builds</div>
+      <p>Spring Boot ships with a <strong>buildpacks</strong> plugin, which means you can produce a production-grade image without ever writing a Dockerfile. One command:</p>
+
+      <div class="code-wrap">
+        <div class="code-head"><span>terminal</span><span class="dots"><span></span><span></span><span></span></span></div>
+<pre>./mvnw spring-boot:build-image \
+       -Dspring-boot.build-image.imageName=garden/books:1.0
+</pre>
+      </div>
+
+      <p>Behind the scenes the plugin chooses an optimized base image, layers your app for fast rebuilds, and tags the final image as <code>garden/books:1.0</code>. Run it locally:</p>
+
+      <div class="code-wrap">
+        <div class="code-head"><span>terminal</span><span class="dots"><span></span><span></span><span></span></span></div>
+<pre>docker run -p 8080:8080 garden/books:1.0
+<span class="tok-c"># open http://localhost:8080/api/books — same app, but in a sealed box.</span>
+</pre>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2.3 -->
+  <div class="lesson">
+    <div class="lesson-tick">2·3</div>
+    <div>
+      <h3>Building a custom Docker image</h3>
+      <div class="duration">6 min 56 sec · writing a Dockerfile</div>
+      <p>Sometimes you want full control. A <strong>Dockerfile</strong> is a tiny recipe — line by line, what goes into the box.</p>
+
+      <div class="code-wrap">
+        <div class="code-head"><span>Dockerfile · multi-stage build</span><span class="dots"><span></span><span></span><span></span></span></div>
+<pre><span class="tok-c"># ---- stage 1: build the JAR ----</span>
+<span class="tok-k">FROM</span> eclipse-temurin:17-jdk <span class="tok-k">AS</span> build
+<span class="tok-k">WORKDIR</span> /app
+<span class="tok-k">COPY</span> . .
+<span class="tok-k">RUN</span> ./mvnw -q -DskipTests package
+
+<span class="tok-c"># ---- stage 2: tiny runtime image ----</span>
+<span class="tok-k">FROM</span> eclipse-temurin:17-jre
+<span class="tok-k">WORKDIR</span> /app
+<span class="tok-k">COPY</span> --from=build /app/target/books-*.jar app.jar
+<span class="tok-k">EXPOSE</span> 8080
+<span class="tok-k">ENTRYPOINT</span> [<span class="tok-s">"java"</span>, <span class="tok-s">"-jar"</span>, <span class="tok-s">"/app/app.jar"</span>]
+</pre>
+      </div>
+
+      <div class="diagram">
+        <svg viewBox="0 0 800 260">
+          <g font-family="JetBrains Mono" font-size="11" fill="#F7F5EE">
+            <g transform="translate(80 50)">
+              <rect width="280" height="36" fill="#0E3525"/>
+              <text x="140" y="23" text-anchor="middle">JRE 17 · ~180 MB</text>
+              <rect width="280" height="36" y="36" fill="#1F4A35"/>
+              <text x="140" y="59" text-anchor="middle" fill="#B8D9C2">Spring Boot deps · ~30 MB</text>
+              <rect width="280" height="36" y="72" fill="#2C7A52"/>
+              <text x="140" y="95" text-anchor="middle">your app classes · ~2 MB</text>
+              <rect width="280" height="36" y="108" fill="#87A892"/>
+              <text x="140" y="131" text-anchor="middle" fill="#0E3525">resources · &lt;1 MB</text>
+              <text x="140" y="170" text-anchor="middle" font-family="Fraunces" font-style="italic" font-size="14" fill="#0E3525">Image layers (bottom = oldest)</text>
+            </g>
+            <g transform="translate(440 50)" font-family="Bricolage Grotesque" fill="#0E3525" font-size="13">
+              <text y="14">Why layers matter:</text>
+              <text y="44">→ unchanged layers are cached</text>
+              <text y="64">→ rebuilds skip them entirely</text>
+              <text y="84">→ pushing only sends changes</text>
+              <text y="104">→ a 1-line code change ships</text>
+              <text y="124">    only the top layer (~2 MB)</text>
+              <text y="160" font-family="Fraunces" font-style="italic">… your CI pipeline says thanks.</text>
+            </g>
+          </g>
+        </svg>
+        <div class="caption">A Docker image is a stack of cached, reusable slices.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2.4 -->
+  <div class="lesson">
+    <div class="lesson-tick">2·4</div>
+    <div>
+      <h3>Uploading to a container registry</h3>
+      <div class="duration">1 min 38 sec · Docker Hub &amp; friends</div>
+      <p>To run an image on another machine — say, in a cloud — it has to live somewhere both machines can reach. That somewhere is a <strong>registry</strong>. Docker Hub is the public default; every cloud has a private one too.</p>
+      <div class="code-wrap">
+        <div class="code-head"><span>terminal</span><span class="dots"><span></span><span></span><span></span></span></div>
+<pre>docker login                                <span class="tok-c"># once</span>
+docker tag  garden/books:1.0  yourname/books:1.0
+docker push yourname/books:1.0              <span class="tok-c"># upload</span>
+<span class="tok-c"># anywhere else …</span>
+docker pull yourname/books:1.0              <span class="tok-c"># download</span>
+</pre>
+      </div>
+      <div class="analogy">A registry is like Spotify for software — push your album once, anyone in the world can stream the same exact bytes.</div>
+    </div>
+  </div>
+
+  <!-- 2.5 -->
+  <div class="lesson">
+    <div class="lesson-tick">2·5</div>
+    <div>
+      <h3>Spring native images</h3>
+      <div class="duration">3 min 36 sec · GraalVM &amp; ahead-of-time</div>
+      <p>A normal Java app starts the JVM, then warms up, then runs. That can take 5–10 seconds. <strong>Native image</strong> compiles your code <em>ahead of time</em> into a single binary — startup drops to under 100 ms and memory shrinks 10×.</p>
+      <div class="code-wrap">
+        <div class="code-head"><span>terminal · build native</span><span class="dots"><span></span><span></span><span></span></span></div>
+<pre><span class="tok-c"># requires GraalVM JDK</span>
+./mvnw -Pnative native:compile
+./target/books    <span class="tok-c"># starts in ~80 ms</span>
+
+<span class="tok-c"># or build a tiny native-image Docker container</span>
+./mvnw -Pnative spring-boot:build-image
+</pre>
+      </div>
+      <div class="callout">
+        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+        <div><strong>When to reach for it:</strong> serverless functions, scale-to-zero workloads, or anywhere you pay for cold starts. Otherwise, the JVM is still champion.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================== -->
+<!-- ===========  CHAPTER 3  —  DEPLOYING TO KUBERNETES  ========== -->
+<!-- ============================================================== -->
+<section class="section" id="k8s">
+  <div class="section-head">
+    <div class="section-num">03</div>
+    <div>
+      <div class="section-kicker">Chapter 3 · The bakery</div>
+      <h2 class="section-title">Hand the box to <em>Kubernetes</em>.</h2>
+    </div>
+  </div>
+
+  <!-- 3.1 -->
+  <div class="lesson">
+    <div class="lesson-tick">3·1</div>
+    <div>
+      <h3>How Kubernetes thinks</h3>
+      <div class="duration">1 min 29 sec · the mental model</div>
+      <p>Kubernetes' superpower is one tiny rule: <strong>you tell it what you want, it figures out how to keep it true.</strong></p>
+      <p>You write "run 3 copies of the books app." It runs 3. One crashes? It starts a 4th. A whole machine dies? It moves the survivors elsewhere. You sleep through the night.</p>
+
+      <div class="diagram">
+        <svg viewBox="0 0 800 320">
+          <!-- cluster border -->
+          <rect x="20" y="40" width="760" height="260" rx="6" fill="none" stroke="#1F4A35" stroke-dasharray="4 4"/>
+          <text x="40" y="34" font-family="Fraunces" font-style="italic" font-size="16" fill="#0E3525">Cluster</text>
+
+          <!-- control plane -->
+          <g transform="translate(50 70)">
+            <rect width="200" height="210" rx="3" fill="#0E3525"/>
+            <text x="100" y="32" text-anchor="middle" font-family="Fraunces" font-style="italic" font-size="16" fill="#F7F5EE">Control Plane</text>
+            <text x="100" y="52" text-anchor="middle" font-family="JetBrains Mono" font-size="10" fill="#B8D9C2">the brain</text>
+            <g font-family="Bricolage Grotesque" font-size="12" fill="#B8D9C2">
+              <text x="20" y="84">• API Server</text>
+              <text x="20" y="106">• Scheduler</text>
+              <text x="20" y="128">• Controller Mgr</text>
+              <text x="20" y="150">• etcd (memory)</text>
+            </g>
+          </g>
+
+          <!-- nodes -->
+          <g transform="translate(290 70)">
+            <rect width="160" height="100" rx="3" fill="#EFEBDD" stroke="#1F4A35"/>
+            <text x="80" y="22" text-anchor="middle" font-family="Fraunces" font-style="italic" font-size="14" fill="#0E3525">Worker · node-1</text>
+            <g font-family="JetBrains Mono" font-size="10" fill="#0E3525">
+              <rect x="14"  y="36" width="44" height="50" fill="#2C7A52"/><text x="36" y="65" text-anchor="middle" fill="#F7F5EE">books</text>
+              <rect x="64"  y="36" width="44" height="50" fill="#87A892"/><text x="86" y="65" text-anchor="middle" fill="#0E3525">orders</text>
+              <rect x="114" y="36" width="40" height="50" fill="#C68B3B"/><text x="134" y="65" text-anchor="middle" fill="#F7F5EE">api</text>
+            </g>
+          </g>
+
+          <g transform="translate(290 180)">
+            <rect width="160" height="100" rx="3" fill="#EFEBDD" stroke="#1F4A35"/>
+            <text x="80" y="22" text-anchor="middle" font-family="Fraunces" font-style="italic" font-size="14" fill="#0E3525">Worker · node-2</text>
+            <g font-family="JetBrains Mono" font-size="10" fill="#0E3525">
+              <rect x="14"  y="36" width="44" height="50" fill="#2C7A52"/><text x="36" y="65" text-anchor="middle" fill="#F7F5EE">books</text>
+              <rect x="64"  y="36" width="44" height="50" fill="#9C4A2F"/><text x="86" y="65" text-anchor="middle" fill="#F7F5EE">auth</text>
+              <rect x="114" y="36" width="40" height="50" fill="#87A892"/><text x="134" y="65" text-anchor="middle" fill="#0E3525">cdn</text>
+            </g>
+          </g>
+
+          <g transform="translate(490 70)">
+            <rect width="160" height="100" rx="3" fill="#EFEBDD" stroke="#1F4A35"/>
+            <text x="80" y="22" text-anchor="middle" font-family="Fraunces" font-style="italic" font-size="14" fill="#0E3525">Worker · node-3</text>
+            <g font-family="JetBrains Mono" font-size="10" fill="#0E3525">
+              <rect x="14"  y="36" width="44" height="50" fill="#2C7A52"/><text x="36" y="65" text-anchor="middle" fill="#F7F5EE">books</text>
+              <rect x="64"  y="36" width="44" height="50" fill="#C68B3B"/><text x="86" y="65" text-anchor="middle" fill="#F7F5EE">cart</text>
+              <rect x="114" y="36" width="40" height="50" fill="#9C4A2F"/><text x="134" y="65" text-anchor="middle" fill="#F7F5EE">stat</text>
+            </g>
+          </g>
+
+          <!-- legend -->
+          <g transform="translate(490 200)" font-family="Bricolage Grotesque" font-size="12" fill="#0E3525">
+            <text y="0" font-family="Fraunces" font-style="italic" font-size="14">Each tiny box = a Pod.</text>
+            <text y="22">A Pod is one running container</text>
+            <text y="38">(plus optional sidecars).</text>
+            <text y="64">The brain places pods on nodes.</text>
+          </g>
+        </svg>
+        <div class="caption">A cluster is a brain telling many machines what to run.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3.2 -->
+  <div class="lesson">
+    <div class="lesson-tick">3·2</div>
+    <div>
+      <h3>The four small files you'll write</h3>
+      <div class="duration">4 min 21 sec · YAML scaffolding</div>
+      <p>Kubernetes is configured with <strong>YAML</strong> — a plain-text format that looks like an indented list. You'll write four tiny files for our books app.</p>
+
+      <div class="kgrid">
+        <div class="kcard"><div class="num">1</div><h4>Deployment</h4><p>"Run 3 copies of <code>books:1.0</code> and keep them alive."</p></div>
+        <div class="kcard"><div class="num">2</div><h4>Service</h4><p>"Give those pods a stable internal address."</p></div>
+        <div class="kcard"><div class="num">3</div><h4>Ingress</h4><p>"Expose that address to the outside world via a hostname."</p></div>
+        <div class="kcard"><div class="num">4</div><h4>ConfigMap</h4><p>"Inject these settings as environment variables."</p></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3.3 -->
+  <div class="lesson">
+    <div class="lesson-tick">3·3</div>
+    <div>
+      <h3>Building a Deployment</h3>
+      <div class="duration">6 min 31 sec · the workload definition</div>
+      <p>The Deployment is the headline file: it lists the image, the count, the resources, and the health checks.</p>
+
+      <div class="code-wrap">
+        <div class="code-head"><span>k8s/deployment.yaml</span><span class="dots"><span></span><span></span><span></span></span></div>
+<pre><span class="tok-k">apiVersion</span>: apps/v1
+<span class="tok-k">kind</span>: <span class="tok-t">Deployment</span>
+<span class="tok-k">metadata</span>:
+  <span class="tok-k">name</span>: books
+<span class="tok-k">spec</span>:
+  <span class="tok-k">replicas</span>: <span class="tok-n">3</span>            <span class="tok-c"># keep three copies alive</span>
+  <span class="tok-k">selector</span>:
+    <span class="tok-k">matchLabels</span>: { <span class="tok-k">app</span>: books }
+  <span class="tok-k">template</span>:
+    <span class="tok-k">metadata</span>:
+      <span class="tok-k">labels</span>: { <span class="tok-k">app</span>: books }
+    <span class="tok-k">spec</span>:
+      <span class="tok-k">containers</span>:
+        - <span class="tok-k">name</span>: app
+          <span class="tok-k">image</span>: yourname/books:<span class="tok-n">1.0</span>
+          <span class="tok-k">ports</span>: [{ <span class="tok-k">containerPort</span>: <span class="tok-n">8080</span> }]
+          <span class="tok-k">resources</span>:
+            <span class="tok-k">requests</span>: { <span class="tok-k">cpu</span>: <span class="tok-s">"200m"</span>, <span class="tok-k">memory</span>: <span class="tok-s">"384Mi"</span> }
+            <span class="tok-k">limits</span>:   { <span class="tok-k">cpu</span>: <span class="tok-s">"1"</span>,    <span class="tok-k">memory</span>: <span class="tok-s">"768Mi"</span> }
+          <span class="tok-k">readinessProbe</span>:
+            <span class="tok-k">httpGet</span>: { <span class="tok-k">path</span>: /actuator/health, <span class="tok-k">port</span>: <span class="tok-n">8080</span> }
+            <span class="tok-k">initialDelaySeconds</span>: <span class="tok-n">10</span>
+          <span class="tok-k">livenessProbe</span>:
+            <span class="tok-k">httpGet</span>: { <span class="tok-k">path</span>: /actuator/health, <span class="tok-k">port</span>: <span class="tok-n">8080</span> }
+            <span class="tok-k">initialDelaySeconds</span>: <span class="tok-n">30</span>
+</pre>
+      </div>
+
+      <div class="code-wrap">
+        <div class="code-head"><span>terminal</span><span class="dots"><span></span><span></span><span></span></span></div>
+<pre>kubectl apply -f k8s/deployment.yaml
+kubectl get pods                <span class="tok-c"># NAME    READY  STATUS    RESTARTS</span>
+kubectl logs -f books-7c4-abc   <span class="tok-c"># live logs</span>
+</pre>
+      </div>
+
+      <div class="callout">
+        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M8 12l3 3 5-6"/></svg>
+        <div><strong>readinessProbe</strong> answers <em>"can I get traffic yet?"</em>. <strong>livenessProbe</strong> answers <em>"am I still alive, or should I be restarted?"</em>. Both call <code>/actuator/health</code> — Spring already has it.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3.4 -->
+  <div class="lesson">
+    <div class="lesson-tick">3·4</div>
+    <div>
+      <h3>Building a Service</h3>
+      <div class="duration">2 min 55 sec · the stable phone number</div>
+      <p>Pods come and go — their IPs change all the time. A <strong>Service</strong> is a fixed name and IP that <em>routes</em> to whichever pods are currently alive.</p>
+
+      <div class="code-wrap">
+        <div class="code-head"><span>k8s/service.yaml</span><span class="dots"><span></span><span></span><span></span></span></div>
+<pre><span class="tok-k">apiVersion</span>: v1
+<span class="tok-k">kind</span>: <span class="tok-t">Service</span>
+<span class="tok-k">metadata</span>:
+  <span class="tok-k">name</span>: books
+<span class="tok-k">spec</span>:
+  <span class="tok-k">selector</span>: { <span class="tok-k">app</span>: books }
+  <span class="tok-k">ports</span>:
+    - <span class="tok-k">port</span>: <span class="tok-n">80</span>           <span class="tok-c"># the service's own port</span>
+      <span class="tok-k">targetPort</span>: <span class="tok-n">8080</span>   <span class="tok-c"># forwards to this port on each pod</span>
+</pre>
+      </div>
+
+      <div class="diagram">
+        <svg viewBox="0 0 800 220">
+          <g font-family="JetBrains Mono" font-size="11" fill="#0E3525">
+            <text x="40" y="40" font-family="Fraunces" font-style="italic" font-size="16">other pod →</text>
+            <g transform="translate(180 60)">
+              <rect width="140" height="60" fill="#F7F5EE" stroke="#1F4A35"/>
+              <text x="70" y="28" text-anchor="middle" font-family="Fraunces" font-style="italic" font-size="14">Service "books"</text>
+              <text x="70" y="46" text-anchor="middle" font-size="10" fill="#6B7A70">books.default:80</text>
+            </g>
+            <g transform="translate(380 30)">
+              <rect width="80" height="36" fill="#2C7A52"/><text x="40" y="22" text-anchor="middle" fill="#F7F5EE">pod-1</text>
+              <rect width="80" height="36" y="50" fill="#2C7A52"/><text x="40" y="72" text-anchor="middle" fill="#F7F5EE">pod-2</text>
+              <rect width="80" height="36" y="100" fill="#2C7A52"/><text x="40" y="122" text-anchor="middle" fill="#F7F5EE">pod-3</text>
+            </g>
+            <line x1="320" y1="90" x2="380" y2="48" stroke="#1F4A35" marker-end="url(#arr2)"/>
+            <line x1="320" y1="90" x2="380" y2="98" stroke="#1F4A35" marker-end="url(#arr2)"/>
+            <line x1="320" y1="90" x2="380" y2="148" stroke="#1F4A35" marker-end="url(#arr2)"/>
+            <text x="500" y="100" font-family="Fraunces" font-style="italic" font-size="14" fill="#0E3525">round-robin load balancing</text>
+          </g>
+        </svg>
+        <div class="caption">One stable name fans out to all healthy pods.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3.5 -->
+  <div class="lesson">
+    <div class="lesson-tick">3·5</div>
+    <div>
+      <h3>Adding Ingress</h3>
+      <div class="duration">4 min 32 sec · the front door</div>
+      <p>A Service is internal — only other things inside the cluster can reach it. To let the public internet in, we add an <strong>Ingress</strong>: a hostname-and-path router that sits at the edge.</p>
+
+      <div class="code-wrap">
+        <div class="code-head"><span>k8s/ingress.yaml</span><span class="dots"><span></span><span></span><span></span></span></div>
+<pre><span class="tok-k">apiVersion</span>: networking.k8s.io/v1
+<span class="tok-k">kind</span>: <span class="tok-t">Ingress</span>
+<span class="tok-k">metadata</span>:
+  <span class="tok-k">name</span>: books
+<span class="tok-k">spec</span>:
+  <span class="tok-k">rules</span>:
+    - <span class="tok-k">host</span>: books.example.com
+      <span class="tok-k">http</span>:
+        <span class="tok-k">paths</span>:
+          - <span class="tok-k">path</span>: /
+            <span class="tok-k">pathType</span>: <span class="tok-t">Prefix</span>
+            <span class="tok-k">backend</span>:
+              <span class="tok-k">service</span>: { <span class="tok-k">name</span>: books, <span class="tok-k">port</span>: { <span class="tok-k">number</span>: <span class="tok-n">80</span> } }
+</pre>
+      </div>
+
+      <div class="diagram">
+        <svg viewBox="0 0 800 220">
+          <g font-family="JetBrains Mono" font-size="11" fill="#0E3525">
+            <text x="20" y="38" font-family="Fraunces" font-style="italic" font-size="14">🌍 internet</text>
+            <g transform="translate(140 50)">
+              <rect width="130" height="60" fill="#0E3525"/>
+              <text x="65" y="28" text-anchor="middle" font-family="Fraunces" font-style="italic" font-size="14" fill="#F7F5EE">Ingress</text>
+              <text x="65" y="46" text-anchor="middle" font-size="10" fill="#B8D9C2">TLS · routing</text>
+            </g>
+            <g transform="translate(310 50)">
+              <rect width="130" height="60" fill="#F7F5EE" stroke="#1F4A35"/>
+              <text x="65" y="28" text-anchor="middle" font-family="Fraunces" font-style="italic" font-size="14">Service</text>
+              <text x="65" y="46" text-anchor="middle" font-size="10" fill="#6B7A70">books</text>
+            </g>
+            <g transform="translate(480 50)">
+              <rect width="130" height="60" fill="#2C7A52"/>
+              <text x="65" y="28" text-anchor="middle" font-family="Fraunces" font-style="italic" font-size="14" fill="#F7F5EE">Pods × 3</text>
+              <text x="65" y="46" text-anchor="middle" font-size="10" fill="#B8D9C2">books-app</text>
+            </g>
+            <line x1="80" y1="80" x2="138" y2="80" stroke="#1F4A35" marker-end="url(#arr2)"/>
+            <line x1="270" y1="80" x2="308" y2="80" stroke="#1F4A35" marker-end="url(#arr2)"/>
+            <line x1="440" y1="80" x2="478" y2="80" stroke="#1F4A35" marker-end="url(#arr2)"/>
+          </g>
+        </svg>
+        <div class="caption">Internet → Ingress → Service → Pods.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3.6 -->
+  <div class="lesson">
+    <div class="lesson-tick">3·6</div>
+    <div>
+      <h3>Adding monitoring</h3>
+      <div class="duration">5 min 30 sec · prometheus + grafana</div>
+      <p>Remember the metrics endpoint Spring exposed in chapter 1? In Kubernetes you tell Prometheus to scrape it by adding <strong>annotations</strong> to the Pod template:</p>
+      <div class="code-wrap">
+        <div class="code-head"><span>deployment.yaml · annotations</span><span class="dots"><span></span><span></span><span></span></span></div>
+<pre><span class="tok-k">template</span>:
+  <span class="tok-k">metadata</span>:
+    <span class="tok-k">labels</span>: { <span class="tok-k">app</span>: books }
+    <span class="tok-k">annotations</span>:
+      prometheus.io/scrape: <span class="tok-s">"true"</span>
+      prometheus.io/path:   <span class="tok-s">"/actuator/prometheus"</span>
+      prometheus.io/port:   <span class="tok-s">"8080"</span>
+</pre>
+      </div>
+      <p>Prometheus discovers the pods, scrapes them every 15 seconds, and Grafana plots the result. Within minutes you have a live dashboard of CPU, memory, request rate, and error count.</p>
+    </div>
+  </div>
+
+  <!-- 3.7 -->
+  <div class="lesson">
+    <div class="lesson-tick">3·7</div>
+    <div>
+      <h3>Introduction to Helm</h3>
+      <div class="duration">3 min 36 sec · packaged kubernetes</div>
+      <p>Once you have a Deployment + Service + Ingress + ConfigMap, copy-pasting that across environments (dev, staging, prod) gets painful. <strong>Helm</strong> is Kubernetes' package manager — it bundles your YAML into a reusable <em>chart</em> with variables.</p>
+
+      <div class="diagram">
+        <svg viewBox="0 0 800 220">
+          <g font-family="JetBrains Mono" font-size="12" fill="#0E3525">
+            <text x="40" y="40">books-chart/</text>
+            <text x="60" y="64">├── Chart.yaml          <tspan fill="#6B7A70">— name &amp; version</tspan></text>
+            <text x="60" y="86">├── values.yaml         <tspan fill="#6B7A70">— defaults (image, replicas)</tspan></text>
+            <text x="60" y="108">└── templates/</text>
+            <text x="80" y="130">    ├── deployment.yaml  <tspan fill="#6B7A70">— with {{ .Values.image }}</tspan></text>
+            <text x="80" y="152">    ├── service.yaml</text>
+            <text x="80" y="174">    └── ingress.yaml</text>
+          </g>
+        </svg>
+        <div class="caption">A Helm chart is just a folder with placeholders.</div>
+      </div>
+
+      <div class="code-wrap">
+        <div class="code-head"><span>terminal · install</span><span class="dots"><span></span><span></span><span></span></span></div>
+<pre>helm install books ./books-chart \
+     --set image.tag=1.2.0 --set replicas=5
+
+helm upgrade books ./books-chart --set replicas=10
+helm rollback books 1                  <span class="tok-c"># instant undo</span>
+</pre>
+      </div>
+      <div class="analogy">If YAML files are loose ingredients, a Helm chart is a meal-kit — measured, reusable, and labeled with the date.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================== -->
+<!-- ===========  CHAPTER 4  —  TESTS, CI/CD, SECURITY  =========== -->
+<!-- ============================================================== -->
+<section class="section" id="extras">
+  <div class="section-head">
+    <div class="section-num">04</div>
+    <div>
+      <div class="section-kicker">Chapter 4 · The professional polish</div>
+      <h2 class="section-title">Three things grown-ups <em>never skip</em>.</h2>
+    </div>
+  </div>
+
+  <!-- 4.1 -->
+  <div class="lesson">
+    <div class="lesson-tick">4·1</div>
+    <div>
+      <h3>Testing strategies</h3>
+      <div class="duration">5 min 58 sec · the testing pyramid</div>
+      <p>Tests are the safety net under your trapeze. The trick is <em>where</em> to put them.</p>
+
+      <div class="diagram">
+        <svg viewBox="0 0 800 280">
+          <!-- pyramid -->
+          <g>
+            <polygon points="400,40 480,90 320,90" fill="#9C4A2F"/>
+            <polygon points="320,90 480,90 540,160 260,160" fill="#C68B3B"/>
+            <polygon points="260,160 540,160 620,240 180,240" fill="#2C7A52"/>
+          </g>
+          <g font-family="Fraunces" font-style="italic" fill="#F7F5EE">
+            <text x="400" y="74" text-anchor="middle" font-size="14">E2E</text>
+            <text x="400" y="130" text-anchor="middle" font-size="16">integration</text>
+            <text x="400" y="200" text-anchor="middle" font-size="20">unit tests</text>
+          </g>
+          <g font-family="Bricolage Grotesque" font-size="13" fill="#0E3525">
+            <text x="640" y="74">few · slow · expensive</text>
+            <text x="640" y="130">some · medium</text>
+            <text x="640" y="200">many · fast · cheap</text>
+            <text x="640" y="220" font-size="11" fill="#6B7A70">aim for ~70% here</text>
+          </g>
+        </svg>
+        <div class="caption">A healthy codebase has a wide base of cheap tests and a tiny tip of expensive ones.</div>
+      </div>
+
+      <div class="code-wrap">
+        <div class="code-head"><span>BookControllerTest.java</span><span class="dots"><span></span><span></span><span></span></span></div>
+<pre><span class="tok-anno">@WebMvcTest</span>(<span class="tok-t">BookController</span>.<span class="tok-k">class</span>)
+<span class="tok-k">class</span> <span class="tok-t">BookControllerTest</span> {
+
+    <span class="tok-anno">@Autowired</span> <span class="tok-t">MockMvc</span> mvc;
+    <span class="tok-anno">@MockBean</span>   <span class="tok-t">BookRepository</span> repo;
+
+    <span class="tok-anno">@Test</span>
+    <span class="tok-k">void</span> <span class="tok-fn">listsBooks</span>() <span class="tok-k">throws</span> <span class="tok-t">Exception</span> {
+        when(repo.<span class="tok-fn">findAll</span>()).<span class="tok-fn">thenReturn</span>(<span class="tok-t">List</span>.<span class="tok-fn">of</span>(<span class="tok-k">new</span> <span class="tok-t">Book</span>(<span class="tok-s">"Dune"</span>, <span class="tok-s">"Herbert"</span>, <span class="tok-n">1965</span>)));
+        mvc.<span class="tok-fn">perform</span>(<span class="tok-fn">get</span>(<span class="tok-s">"/api/books"</span>))
+           .<span class="tok-fn">andExpect</span>(<span class="tok-fn">status</span>().<span class="tok-fn">isOk</span>())
+           .<span class="tok-fn">andExpect</span>(<span class="tok-fn">jsonPath</span>(<span class="tok-s">"$[0].title"</span>).<span class="tok-fn">value</span>(<span class="tok-s">"Dune"</span>));
+    }
+}
+</pre>
+      </div>
+      <p>For integration tests against a real database, use <strong>Testcontainers</strong> — it spins up a temporary Postgres in Docker, runs your tests against it, and tears it down.</p>
+    </div>
+  </div>
+
+  <!-- 4.2 -->
+  <div class="lesson">
+    <div class="lesson-tick">4·2</div>
+    <div>
+      <h3>Automation in CI/CD</h3>
+      <div class="duration">3 min 55 sec · the conveyor belt</div>
+      <p><strong>CI</strong> = Continuous Integration (every push runs tests). <strong>CD</strong> = Continuous Delivery (every green push ships an image). GitHub Actions does both for free.</p>
+
+      <div class="flow">
+        <div class="flow-step"><span class="num">01</span><h5>git push</h5><p>You commit code.</p></div>
+        <div class="flow-step"><span class="num">02</span><h5>build &amp; test</h5><p>./mvnw verify</p></div>
+        <div class="flow-step"><span class="num">03</span><h5>build image</h5><p>docker build .</p></div>
+        <div class="flow-step"><span class="num">04</span><h5>push image</h5><p>to registry</p></div>
+        <div class="flow-step"><span class="num">05</span><h5>helm upgrade</h5><p>cluster updates</p></div>
+      </div>
+
+      <div class="code-wrap">
+        <div class="code-head"><span>.github/workflows/ci.yml</span><span class="dots"><span></span><span></span><span></span></span></div>
+<pre><span class="tok-k">name</span>: ci
+<span class="tok-k">on</span>: { <span class="tok-k">push</span>: { <span class="tok-k">branches</span>: [main] } }
+<span class="tok-k">jobs</span>:
+  <span class="tok-k">build</span>:
+    <span class="tok-k">runs-on</span>: ubuntu-latest
+    <span class="tok-k">steps</span>:
+      - <span class="tok-k">uses</span>: actions/checkout@v4
+      - <span class="tok-k">uses</span>: actions/setup-java@v4
+        <span class="tok-k">with</span>: { <span class="tok-k">distribution</span>: temurin, <span class="tok-k">java-version</span>: <span class="tok-s">"17"</span> }
+      - <span class="tok-k">name</span>: test
+        <span class="tok-k">run</span>: ./mvnw -B verify
+      - <span class="tok-k">name</span>: build &amp; push image
+        <span class="tok-k">run</span>: |
+          ./mvnw spring-boot:build-image \
+                 -Dspring-boot.build-image.imageName=ghcr.io/${{ github.repository }}:${{ github.sha }}
+          docker push ghcr.io/${{ github.repository }}:${{ github.sha }}
+</pre>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4.3 -->
+  <div class="lesson">
+    <div class="lesson-tick">4·3</div>
+    <div>
+      <h3>Security considerations</h3>
+      <div class="duration">4 min 2 sec · the four layers</div>
+      <p>Security is a stack — each layer catches what the one above it missed.</p>
+
+      <div class="diagram">
+        <svg viewBox="0 0 800 240">
+          <g font-family="Fraunces" font-style="italic">
+            <rect x="120" y="30"  width="560" height="40" fill="#0E3525"/>
+            <text x="400" y="56"  text-anchor="middle" font-size="16" fill="#F7F5EE">Cluster · network policies, RBAC</text>
+
+            <rect x="160" y="80"  width="480" height="40" fill="#1F4A35"/>
+            <text x="400" y="106" text-anchor="middle" font-size="16" fill="#F7F5EE">Pod · run as non-root, read-only FS</text>
+
+            <rect x="200" y="130" width="400" height="40" fill="#2C7A52"/>
+            <text x="400" y="156" text-anchor="middle" font-size="16" fill="#F7F5EE">Image · scan for CVEs, pin versions</text>
+
+            <rect x="240" y="180" width="320" height="40" fill="#87A892"/>
+            <text x="400" y="206" text-anchor="middle" font-size="16" fill="#0E3525">App · Spring Security, secrets in env</text>
+          </g>
+        </svg>
+        <div class="caption">Defense in depth — never rely on a single layer.</div>
+      </div>
+
+      <div class="kgrid">
+        <div class="kcard"><div class="num">A</div><h4>Spring Security</h4><p>Authentication, OAuth2, CSRF, role checks — one starter dependency.</p></div>
+        <div class="kcard"><div class="num">B</div><h4>Secrets, not env files</h4><p>Use Kubernetes <code>Secret</code> objects (or a vault) — never check passwords into git.</p></div>
+        <div class="kcard"><div class="num">C</div><h4>Image scanning</h4><p>Trivy or Grype, run in CI — fail the build on critical CVEs.</p></div>
+        <div class="kcard"><div class="num">D</div><h4>NetworkPolicy</h4><p>"Pods labeled X may talk to pods labeled Y." Default-deny everything else.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== CONCLUSION ========== -->
+<section class="section" id="next">
+  <div class="section-head">
+    <div class="section-num">★</div>
+    <div>
+      <div class="section-kicker">Conclusion</div>
+      <h2 class="section-title">Where to go <em>next</em>.</h2>
+    </div>
+  </div>
+  <div class="lesson">
+    <div class="lesson-tick">end</div>
+    <div>
+      <h3>Your next thirty days</h3>
+      <p>You've now seen the entire arc — from a blank Java file to a multi-pod, monitored, CI-deployed service. Here's a sensible thirty-day path to reinforce it:</p>
+      <ul>
+        <li><strong>Week 1</strong> — rebuild the books service from scratch without copy-paste. Add a second entity (<code>Author</code>) with a relationship.</li>
+        <li><strong>Week 2</strong> — replace H2 with Postgres. Use Testcontainers in your tests.</li>
+        <li><strong>Week 3</strong> — deploy to a real cluster (DigitalOcean and Civo offer cheap managed k8s). Wire up real Prometheus + Grafana.</li>
+        <li><strong>Week 4</strong> — write a Helm chart with two environments (<code>values-dev.yaml</code>, <code>values-prod.yaml</code>) and add a GitHub Action that auto-deploys on tag.</li>
+      </ul>
+      <div class="analogy">A garden isn't grown in a weekend. Water something small every day; in a season you'll have a forest.</div>
+      <div class="callout">
+        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2v20M2 12h20"/></svg>
+        <div><strong>Free reading you'd otherwise pay for:</strong> the Spring Boot reference docs (<code>docs.spring.io</code>), the Kubernetes tutorials (<code>kubernetes.io/docs/tutorials</code>), and the <em>Twelve-Factor App</em> manifesto (<code>12factor.net</code>) — the three texts every cloud engineer eventually quotes.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== FOOTER ========== -->
+<footer>
+  <div class="foot-inner">
+    <div>
+      <h4>You did it.<br/>Go plant something.</h4>
+      <p>This guide was hand-written as a free, beginner-first companion to the locked LinkedIn course "Spring on Kubernetes — Deploying and Managing Cloud-Native Applications." No accounts, no subscriptions, no tracking pixels.</p>
+    </div>
+    <div>
+      <div class="col-title">Reference</div>
+      <ul>
+        <li>spring.io</li>
+        <li>kubernetes.io</li>
+        <li>docs.docker.com</li>
+        <li>helm.sh</li>
+        <li>12factor.net</li>
+      </ul>
+    </div>
+    <div>
+      <div class="col-title">Tools you'll keep</div>
+      <ul>
+        <li>SDKMAN</li>
+        <li>Maven · Gradle</li>
+        <li>kubectl · k9s</li>
+        <li>Lens · Headlamp</li>
+        <li>Trivy · Grype</li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot-bottom">
+    <span>Learning Garden · 2026</span>
+    <span>Version 1.0 · written by hand</span>
+    <span>Light a candle, not a server</span>
+  </div>
+</footer>
+
+<script src="/script.js"></script>
+</body>
+</html>
